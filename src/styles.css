@@ -263,6 +263,37 @@ h1, h2, h3, p { margin-top: 0; }
     repeating-linear-gradient(-45deg, transparent 0 8px, rgba(255,255,255,.48) 8.5px 9px, transparent 9.5px 16px);
   mask-image: radial-gradient(ellipse at center, transparent 0 28%, #000 100%);
 }
+.entrance-glitter {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.entrance-glitter::before,
+.entrance-glitter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 8% 29%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.6) 1.5px, transparent 3px),
+    radial-gradient(circle at 18% 68%, rgba(255,255,255,.9) 0 1px, rgba(206,151,171,.5) 1.5px, transparent 3px),
+    radial-gradient(circle at 31% 17%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.55) 1.5px, transparent 3px),
+    radial-gradient(circle at 74% 21%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.55) 1.5px, transparent 3px),
+    radial-gradient(circle at 88% 40%, rgba(255,255,255,.9) 0 1px, rgba(206,151,171,.5) 1.5px, transparent 3px),
+    radial-gradient(circle at 81% 75%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.55) 1.5px, transparent 3px);
+  animation: glitter-twinkle 2.8s ease-in-out infinite alternate;
+}
+.entrance-glitter::after {
+  background:
+    radial-gradient(circle at 13% 48%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.55) 1.5px, transparent 3px),
+    radial-gradient(circle at 25% 83%, rgba(255,255,255,.9) 0 1px, rgba(206,151,171,.5) 1.5px, transparent 3px),
+    radial-gradient(circle at 42% 24%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.55) 1.5px, transparent 3px),
+    radial-gradient(circle at 69% 81%, rgba(255,255,255,.9) 0 1px, rgba(206,151,171,.5) 1.5px, transparent 3px),
+    radial-gradient(circle at 91% 61%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.55) 1.5px, transparent 3px);
+  animation-duration: 3.6s;
+  animation-delay: -1.7s;
+}
 .entrance-border {
   position: absolute;
   inset: 14px;
@@ -503,6 +534,10 @@ h1, h2, h3, p { margin-top: 0; }
 @keyframes sparkle-breathe {
   0%, 100% { opacity: .72; }
   50% { opacity: 1; }
+}
+@keyframes glitter-twinkle {
+  from { opacity: .18; }
+  to { opacity: .85; }
 }
 @media (max-width: 680px) {
   .entrance-screen { padding: 24px 23px 20px; }

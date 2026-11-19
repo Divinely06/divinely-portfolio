@@ -320,6 +320,7 @@ function RibbonEntrance({ isOpening, onOpen, onAnimationEnd }) {
       }}
       aria-label="Portfolio introduction"
     >
+      <div className="entrance-glitter" aria-hidden="true" />
       <div className="entrance-border" aria-hidden="true">
         <LaceCorner className="lace-top-left" />
         <LaceCorner className="lace-top-right" />
