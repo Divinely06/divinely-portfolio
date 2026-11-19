@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowDownRight,
@@ -154,13 +154,20 @@ function Bow({ className = "" }) {
   );
 }
 
-function SatinBow() {
+function SatinBow({ isOpening }) {
+  const distortionRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpening) distortionRef.current.beginElement();
+  }, [isOpening]);
+
   return (
     <svg
       className="entrance-bow-svg"
       viewBox="0 0 800 520"
       fill="none"
       aria-hidden="true"
+      filter="url(#satin-flow)"
     >
       <defs>
         <linearGradient id="satin-left" x1="144" y1="102" x2="397" y2="281" gradientUnits="userSpaceOnUse">
@@ -202,19 +209,43 @@ function SatinBow() {
         <filter id="bow-shadow" x="76" y="52" width="648" height="438" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse">
           <feGaussianBlur stdDeviation="13" />
         </filter>
+        <filter id="satin-flow" x="-.12" y="-.12" width="1.24" height="1.24">
+          <feTurbulence type="fractalNoise" baseFrequency=".004 .009" numOctaves="1" seed="7" result="satin-folds" />
+          <feDisplacementMap in="SourceGraphic" in2="satin-folds" scale="0" xChannelSelector="R" yChannelSelector="G">
+            <animate
+              ref={distortionRef}
+              attributeName="scale"
+              values="0;6;22;34;0"
+              keyTimes="0;.2;.68;.88;1"
+              dur="4.2s"
+              begin="indefinite"
+              fill="freeze"
+            />
+          </feDisplacementMap>
+        </filter>
       </defs>
-      <ellipse cx="400" cy="429" rx="236" ry="25" fill="#8D596B" opacity=".19" filter="url(#bow-shadow)" />
+      <ellipse className="bow-ground-shadow" cx="400" cy="429" rx="236" ry="25" fill="#8D596B" opacity=".19" filter="url(#bow-shadow)" />
       <g className="bow-tail bow-tail-left">
         <path d="M376 253C343 268 300 292 268 327C239 359 208 409 181 460C223 441 269 446 308 477C331 427 352 373 370 327C382 297 389 273 391 256L376 253Z" fill="url(#satin-tail-left)" />
         <path d="M181 460L204 418C226 424 245 435 261 451C235 447 208 450 181 460Z" fill="#C77B92" opacity=".7" />
         <path d="M366 270C331 306 285 379 247 446" stroke="#FFF4F6" strokeWidth="5" strokeLinecap="round" opacity=".47" />
         <path d="M376 273C357 331 335 391 307 448" stroke="#9E5E74" strokeWidth="4" strokeLinecap="round" opacity=".18" />
+        <g className="bow-lace" fill="none" stroke="#FFF9F5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M370 266C323 290 266 348 220 425" strokeWidth="2" strokeDasharray="1 8" />
+          <path d="M251 334C280 348 303 367 321 389" strokeWidth="1.5" opacity=".68" />
+        </g>
+        <path className="bow-shine" d="M350 264C304 299 254 371 220 431" fill="none" stroke="#FFFDF9" strokeWidth="3" strokeLinecap="round" opacity=".34" />
       </g>
       <g className="bow-tail bow-tail-right">
         <path d="M424 253C457 268 500 292 532 327C561 359 592 409 619 460C577 441 531 446 492 477C469 427 448 373 430 327C418 297 411 273 409 256L424 253Z" fill="url(#satin-tail-right)" />
         <path d="M619 460L596 418C574 424 555 435 539 451C565 447 592 450 619 460Z" fill="#C77B92" opacity=".7" />
         <path d="M434 270C469 306 515 379 553 446" stroke="#FFF4F6" strokeWidth="5" strokeLinecap="round" opacity=".47" />
         <path d="M424 273C443 331 465 391 493 448" stroke="#9E5E74" strokeWidth="4" strokeLinecap="round" opacity=".18" />
+        <g className="bow-lace" fill="none" stroke="#FFF9F5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M430 266C477 290 534 348 580 425" strokeWidth="2" strokeDasharray="1 8" />
+          <path d="M549 334C520 348 497 367 479 389" strokeWidth="1.5" opacity=".68" />
+        </g>
+        <path className="bow-shine" d="M450 264C496 299 546 371 580 431" fill="none" stroke="#FFFDF9" strokeWidth="3" strokeLinecap="round" opacity=".34" />
       </g>
       <g className="bow-loop bow-loop-left">
         <path d="M389 250C342 223 288 172 230 136C186 109 122 90 104 118C82 154 133 224 188 258C247 295 320 301 388 273L389 250Z" fill="url(#satin-left)" />
@@ -222,6 +253,11 @@ function SatinBow() {
         <path d="M374 269C309 285 251 277 199 251" stroke="#A85F79" strokeWidth="7" strokeLinecap="round" opacity=".25" />
         <path d="M386 246C345 201 298 155 251 130" stroke="#FFF9F8" strokeWidth="3" strokeLinecap="round" opacity=".72" />
         <path d="M363 266C308 248 260 219 224 188" stroke="#9F5C74" strokeWidth="4" strokeLinecap="round" opacity=".22" />
+        <g className="bow-lace" fill="none" stroke="#FFF9F5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M116 126C164 117 222 159 259 193C302 232 343 251 378 257" strokeWidth="2" strokeDasharray="1 8" />
+          <path d="M140 151C187 190 248 232 315 254" strokeWidth="1.5" opacity=".68" />
+        </g>
+        <path className="bow-shine" d="M150 119C191 106 273 151 340 212" fill="none" stroke="#FFFDF9" strokeWidth="4" strokeLinecap="round" opacity=".52" />
       </g>
       <g className="bow-loop bow-loop-right">
         <path d="M411 250C458 223 512 172 570 136C614 109 678 90 696 118C718 154 667 224 612 258C553 295 480 301 412 273L411 250Z" fill="url(#satin-right)" />
@@ -229,29 +265,23 @@ function SatinBow() {
         <path d="M426 269C491 285 549 277 601 251" stroke="#A85F79" strokeWidth="7" strokeLinecap="round" opacity=".25" />
         <path d="M414 246C455 201 502 155 549 130" stroke="#FFF9F8" strokeWidth="3" strokeLinecap="round" opacity=".72" />
         <path d="M437 266C492 248 540 219 576 188" stroke="#9F5C74" strokeWidth="4" strokeLinecap="round" opacity=".22" />
+        <g className="bow-lace" fill="none" stroke="#FFF9F5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M684 126C636 117 578 159 541 193C498 232 457 251 422 257" strokeWidth="2" strokeDasharray="1 8" />
+          <path d="M660 151C613 190 552 232 485 254" strokeWidth="1.5" opacity=".68" />
+        </g>
+        <path className="bow-shine" d="M650 119C609 106 527 151 460 212" fill="none" stroke="#FFFDF9" strokeWidth="4" strokeLinecap="round" opacity=".52" />
       </g>
       <g className="bow-center">
         <path d="M372 225C385 217 416 216 429 225C438 239 441 269 431 287C416 300 384 300 369 287C359 269 362 239 372 225Z" fill="url(#satin-knot)" />
         <path d="M373 232C387 242 410 242 429 231" stroke="#FFF7F7" strokeWidth="5" strokeLinecap="round" opacity=".6" />
         <path d="M370 282C386 272 415 272 432 283" stroke="#9F5C74" strokeWidth="4" strokeLinecap="round" opacity=".24" />
         <path d="M401 224C395 245 395 275 401 294" stroke="#FFF8F7" strokeWidth="3" strokeLinecap="round" opacity=".37" />
-      </g>
-      <g className="bow-lace" stroke="#FFF9F5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M116 126C164 117 222 159 259 193C302 232 343 251 378 257" strokeWidth="2" strokeDasharray="1 8" />
-        <path d="M684 126C636 117 578 159 541 193C498 232 457 251 422 257" strokeWidth="2" strokeDasharray="1 8" />
-        <path d="M370 266C323 290 266 348 220 425M430 266C477 290 534 348 580 425" strokeWidth="2" strokeDasharray="1 8" />
-        <path d="M140 151C187 190 248 232 315 254M660 151C613 190 552 232 485 254" strokeWidth="1.5" opacity=".68" />
-        <path d="M251 334C280 348 303 367 321 389M549 334C520 348 497 367 479 389" strokeWidth="1.5" opacity=".68" />
-        <path d="M375 237C387 231 413 231 426 237M375 278C389 284 412 284 426 278" strokeWidth="1.5" strokeDasharray="1 5" />
-        <circle cx="388" cy="252" r="2" fill="#FFF9F5" stroke="none" />
-        <circle cx="400" cy="249" r="2.4" fill="#FFFDF9" stroke="none" />
-        <circle cx="412" cy="252" r="2" fill="#FFF9F5" stroke="none" />
-      </g>
-      <g className="bow-shine" fill="none" stroke="#FFFDF9" strokeLinecap="round">
-        <path d="M150 119C191 106 273 151 340 212" strokeWidth="4" opacity=".52" />
-        <path d="M650 119C609 106 527 151 460 212" strokeWidth="4" opacity=".52" />
-        <path d="M350 264C304 299 254 371 220 431" strokeWidth="3" opacity=".34" />
-        <path d="M450 264C496 299 546 371 580 431" strokeWidth="3" opacity=".34" />
+        <g className="bow-lace" fill="none" stroke="#FFF9F5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M375 237C387 231 413 231 426 237M375 278C389 284 412 284 426 278" strokeWidth="1.5" strokeDasharray="1 5" />
+          <circle cx="388" cy="252" r="2" fill="#FFF9F5" stroke="none" />
+          <circle cx="400" cy="249" r="2.4" fill="#FFFDF9" stroke="none" />
+          <circle cx="412" cy="252" r="2" fill="#FFF9F5" stroke="none" />
+        </g>
       </g>
     </svg>
   );
@@ -307,7 +337,7 @@ function RibbonEntrance({ isOpening, onOpen, onAnimationEnd }) {
           disabled={isOpening}
           aria-label="Untie the ribbon and enter Avriy's portfolio"
         >
-          <span className="entrance-bow-wrap"><SatinBow /></span>
+          <span className="entrance-bow-wrap"><SatinBow isOpening={isOpening} /></span>
           <span className="entrance-sparkle sparkle-a" aria-hidden="true">✦</span>
           <span className="entrance-sparkle sparkle-b" aria-hidden="true">✧</span>
           <span className="entrance-sparkle sparkle-c" aria-hidden="true">✳</span>
