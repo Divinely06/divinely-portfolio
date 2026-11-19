@@ -236,6 +236,47 @@ function SatinBow() {
         <path d="M370 282C386 272 415 272 432 283" stroke="#9F5C74" strokeWidth="4" strokeLinecap="round" opacity=".24" />
         <path d="M401 224C395 245 395 275 401 294" stroke="#FFF8F7" strokeWidth="3" strokeLinecap="round" opacity=".37" />
       </g>
+      <g className="bow-lace" stroke="#FFF9F5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M116 126C164 117 222 159 259 193C302 232 343 251 378 257" strokeWidth="2" strokeDasharray="1 8" />
+        <path d="M684 126C636 117 578 159 541 193C498 232 457 251 422 257" strokeWidth="2" strokeDasharray="1 8" />
+        <path d="M370 266C323 290 266 348 220 425M430 266C477 290 534 348 580 425" strokeWidth="2" strokeDasharray="1 8" />
+        <path d="M140 151C187 190 248 232 315 254M660 151C613 190 552 232 485 254" strokeWidth="1.5" opacity=".68" />
+        <path d="M251 334C280 348 303 367 321 389M549 334C520 348 497 367 479 389" strokeWidth="1.5" opacity=".68" />
+        <path d="M375 237C387 231 413 231 426 237M375 278C389 284 412 284 426 278" strokeWidth="1.5" strokeDasharray="1 5" />
+        <circle cx="388" cy="252" r="2" fill="#FFF9F5" stroke="none" />
+        <circle cx="400" cy="249" r="2.4" fill="#FFFDF9" stroke="none" />
+        <circle cx="412" cy="252" r="2" fill="#FFF9F5" stroke="none" />
+      </g>
+      <g className="bow-shine" fill="none" stroke="#FFFDF9" strokeLinecap="round">
+        <path d="M150 119C191 106 273 151 340 212" strokeWidth="4" opacity=".52" />
+        <path d="M650 119C609 106 527 151 460 212" strokeWidth="4" opacity=".52" />
+        <path d="M350 264C304 299 254 371 220 431" strokeWidth="3" opacity=".34" />
+        <path d="M450 264C496 299 546 371 580 431" strokeWidth="3" opacity=".34" />
+      </g>
+    </svg>
+  );
+}
+
+function LaceCorner({ className }) {
+  return (
+    <svg className={`lace-corner ${className}`} viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 4H59M4 4V59" strokeWidth="1.2" />
+        <path d="M9 10C25 10 29 24 42 27C29 32 25 46 10 48M10 10C10 25 24 30 27 43C32 29 46 25 48 10" strokeWidth=".8" />
+        <path d="M14 5C16 20 24 26 38 30M5 14C20 16 26 24 30 38M4 54C22 50 31 41 35 31M54 4C50 22 41 31 31 35" strokeWidth=".7" />
+        <path d="M4 66C21 65 29 57 36 44M66 4C65 21 57 29 44 36" strokeWidth=".7" strokeDasharray="1 3" />
+        <path d="M19 11C24 7 31 8 34 14C40 11 47 15 46 21C52 24 51 31 46 34C49 40 44 46 38 45C35 52 28 51 25 46C19 49 13 44 14 38C8 35 9 28 14 25C11 19 14 14 19 11Z" strokeWidth=".9" />
+        <circle cx="30" cy="29" r="4" strokeWidth=".8" />
+        <circle cx="30" cy="17" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="42" cy="29" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="30" cy="41" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="18" cy="29" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="5" cy="5" r="2" fill="#fffdf9" strokeWidth=".8" />
+      </g>
+      <g fill="currentColor">
+        <circle cx="12" cy="59" r="1.2" /><circle cx="20" cy="57" r="1" />
+        <circle cx="59" cy="12" r="1.2" /><circle cx="57" cy="20" r="1" />
+      </g>
     </svg>
   );
 }
@@ -249,7 +290,12 @@ function RibbonEntrance({ isOpening, onOpen, onAnimationEnd }) {
       }}
       aria-label="Portfolio introduction"
     >
-      <div className="entrance-border" aria-hidden="true" />
+      <div className="entrance-border" aria-hidden="true">
+        <LaceCorner className="lace-top-left" />
+        <LaceCorner className="lace-top-right" />
+        <LaceCorner className="lace-bottom-left" />
+        <LaceCorner className="lace-bottom-right" />
+      </div>
       <p className="entrance-eyebrow"><span>AVRIY DIVINE MERCADO</span><i /> A PERSONAL PORTFOLIO</p>
       <div className="entrance-content">
         <h1>A little something <em>about me.</em></h1>
