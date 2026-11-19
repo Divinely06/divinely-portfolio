@@ -1,0 +1,3 @@
+AVRIY DIVINE MERCADO — RESUME PLACEHOLDER
+
+Replace this file with your current resume PDF, then update the resume links in src/App.jsx to point to it.
