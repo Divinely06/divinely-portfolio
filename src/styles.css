@@ -69,24 +69,7 @@ h1, h2, h3, p { margin-top: 0; }
 .portrait-top { height: 20px; }
 .portrait-top span:last-child { color: #c17d95; font-size: 14px; }
 .portrait-art { height: 344px; overflow: hidden; position: relative; background: #f5e1e4; background-image: radial-gradient(#fff9f5 1px, transparent 1px); background-size: 13px 13px; }
-.portrait-orbit { border: 1px solid rgba(187,127,148,.4); border-radius: 50%; position: absolute; }
-.orbit-one { width: 278px; height: 278px; top: 31px; left: 50%; transform: translateX(-50%); }
-.orbit-two { width: 224px; height: 224px; top: 58px; left: 50%; transform: translateX(-50%); border-style: dashed; }
-.portrait-person { width: 203px; height: 302px; position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%); }
-.person-hair { width: 168px; height: 207px; position: absolute; background: #433239; left: 18px; top: 24px; border-radius: 49% 49% 37% 37%; }
-.person-face { width: 119px; height: 147px; background: #e9bda9; position: absolute; left: 43px; top: 42px; border-radius: 48% 48% 46% 46%; box-shadow: inset 8px 0 rgba(200,145,131,.14); }
-.person-face:before { content: ""; width: 61px; height: 49px; background: #433239; position: absolute; top: -3px; left: 6px; border-radius: 80% 10% 70% 10%; transform: rotate(12deg); }
-.person-eye { position: absolute; width: 4px; height: 5px; border-radius: 50%; top: 72px; background: #493640; }
-.person-eye.left { left: 31px; }.person-eye.right { right: 31px; }
-.person-smile { position: absolute; top: 96px; left: 51px; width: 17px; height: 7px; border-bottom: 1px solid #a56570; border-radius: 50%; }
-.person-neck { position: absolute; top: 170px; left: 82px; width: 42px; height: 50px; background: #e2ae9a; }
-.person-top { position: absolute; bottom: -6px; left: 0; width: 203px; height: 113px; border-radius: 46% 46% 0 0; background: #fffaf7; border-top: 8px solid #d5a3b2; }
-.person-bow { position: absolute; top: 13px; left: 89px; width: 26px; height: 19px; color: #bf7f96; }
-.portrait-star { color: #b97990; position: absolute; z-index: 2; }
-.star-one { top: 42px; left: 31px; font-size: 21px; }.star-two { top: 97px; right: 33px; font-size: 15px; }
-.portrait-note { position: absolute; left: 18px; bottom: 20px; z-index: 2; color: #906a78; font: 10px/1.5 var(--serif); transform: rotate(-7deg); }
-.portrait-note i { color: #aa7a89; font-size: 9px; }
-.portrait-bow { position: absolute; color: #b87990; right: 18px; top: 24px; width: 43px; transform: rotate(14deg); }
+.portrait-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 .portrait-caption { height: 25px; padding-top: 8px; }
 .portrait-stamp { position: absolute; right: -15px; bottom: 50px; z-index: 2; width: 76px; height: 76px; border-radius: 50%; border: 1px solid #d5a6b5; color: #976e7c; background: #fbf1f1; font-size: 8px; letter-spacing: .12em; line-height: 1.5; display: grid; align-content: center; text-align: center; transform: rotate(10deg); }
 .portrait-stamp i { font: italic 10px var(--serif); }
@@ -184,6 +167,8 @@ h1, h2, h3, p { margin-top: 0; }
 .timeline { border-top: 1px solid #e5d6d4; }.timeline-item { display: grid; grid-template-columns: 38px 1fr 20px; align-items: start; gap: 12px; padding: 20px 2px 19px 0; border-bottom: 1px solid #e5d6d4; transition: padding .2s; }.timeline-item:hover { padding-left: 5px; }
 .timeline-marker { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid #d8b7bf; border-radius: 50%; color: #a06e7f; font: 10px var(--serif); background: #fcf6f2; }.timeline-content > p { color: #a18189; font-size: 8px; letter-spacing: .1em; margin: 1px 0 5px; }.timeline-content h3 { color: #4b3b42; font: 18px var(--serif); margin: 0 0 4px; }.role-title { color: #79686c; font-size: 10px; }
 .timeline-content > .role-meta { color: #9a8588; font-size: 8px; letter-spacing: .02em; line-height: 1.6; margin: 5px 0 0; }
+.timeline-content > .role-promotion { color: #79686c; font-size: 8px; line-height: 1.7; letter-spacing: 0; margin: 8px 0 0; }
+.role-promotion span { color: #a3627b; font-size: 7px; font-weight: 700; letter-spacing: .08em; }
 .timeline-content > .role-description { color: #776d6d; font-size: 9px; line-height: 1.7; letter-spacing: 0; margin: 7px 0 0; }
 .role-focus { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; }.role-focus span { color: #947780; font-size: 6px; letter-spacing: .08em; padding: 4px 6px; border: 1px solid #ead8db; }
 .timeline-arrow { margin-top: 3px; color: #b28391; transition: transform .2s; }.timeline-item:hover .timeline-arrow { transform: translate(2px,-2px); }

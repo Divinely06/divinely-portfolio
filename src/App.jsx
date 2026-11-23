@@ -42,7 +42,7 @@ const projects = [
   },
   {
     number: "02",
-    name: "Cardinal ResourceHub",
+    name: "BookIT",
     subtitle: "Room & equipment reservations",
     description:
       "A reservation system concept for Mapúa University organization rooms and equipment, shaped through planning and coordination.",
@@ -50,6 +50,7 @@ const projects = [
     tags: ["System planning", "Coordination", "UAT"],
     visual: "resource",
     icon: "⌂",
+    url: "https://mu-bookit.vercel.app/",
   },
   {
     number: "03",
@@ -110,7 +111,11 @@ const roles = [
     period: "Oct 2026 – Present",
     location: "Philippines · On-site",
     type: "Student organization · Part-time",
-    focus: ["OPERATIONS", "LEADERSHIP"],
+    promotion: {
+      title: "Chief Knowledge Officer (Secretary)",
+      period: "Aug 2026 – Oct 2026",
+    },
+    focus: ["OPERATIONS", "LEADERSHIP", "KNOWLEDGE MANAGEMENT"],
   },
   {
     organization: "Information Systems Next-Gen",
@@ -127,14 +132,6 @@ const roles = [
     location: "Philippines · On-site",
     type: "Student organization · Part-time",
     focus: ["DATA MANAGEMENT", "COORDINATION"],
-  },
-  {
-    organization: "WebMasters Guild of Mapúa",
-    title: "Chief Knowledge Officer (Secretary)",
-    period: "Aug 2026 – Oct 2026",
-    location: "Makati, National Capital Region, Philippines",
-    type: "Student organization · Part-time",
-    focus: ["KNOWLEDGE MANAGEMENT", "SECRETARIAT"],
   },
   {
     organization: "Business Operations Student Society (BOSS)",
@@ -498,18 +495,7 @@ function App() {
               <div className="portrait-frame">
                 <div className="portrait-top"><span>THE PERSON BEHIND THE PROJECTS</span><span>♡</span></div>
                 <div className="portrait-art">
-                  <div className="portrait-orbit orbit-one" />
-                  <div className="portrait-orbit orbit-two" />
-                  <span className="portrait-star star-one">✳</span>
-                  <span className="portrait-star star-two">✦</span>
-                  <div className="portrait-person">
-                    <div className="person-hair" />
-                    <div className="person-face"><span className="person-eye left" /><span className="person-eye right" /><span className="person-smile" /></div>
-                    <div className="person-neck" />
-                    <div className="person-top"><Bow className="person-bow" /></div>
-                  </div>
-                  <div className="portrait-note">a curious mind<br /><i>in progress, always</i></div>
-                  <Bow className="portrait-bow" />
+                  <img className="portrait-photo" src="/personal_picture.png" alt="Portrait of Avriy Divine Mercado" />
                 </div>
                 <div className="portrait-caption"><span>AVRIY DIVINE MERCADO</span><span>FIG. 01</span></div>
               </div>
@@ -560,7 +546,15 @@ function App() {
                     <p className="project-description">{project.description}</p>
                     <p className="contribution"><span>MY CONTRIBUTION</span>{project.contribution}</p>
                     <div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                    <a className="project-link" href="#contact" aria-label={`Ask me about ${project.name}`}>View project <ArrowUpRight size={15} /></a>
+                    <a
+                      className="project-link"
+                      href={project.url ?? "#contact"}
+                      target={project.url ? "_blank" : undefined}
+                      rel={project.url ? "noreferrer" : undefined}
+                      aria-label={project.url ? `Visit ${project.name}` : `Ask me about ${project.name}`}
+                    >
+                      {project.url ? "Visit project" : "View project"} <ArrowUpRight size={15} />
+                    </a>
                   </div>
                 </article>
               ))}
@@ -599,6 +593,11 @@ function App() {
                     <div className="timeline-content">
                       <p>{role.type}</p><h3>{role.organization}</h3><span className="role-title">{role.title}</span>
                       <p className="role-meta">{role.period} · {role.location}</p>
+                      {role.promotion && (
+                        <p className="role-promotion">
+                          <span>PROMOTED FROM</span> {role.promotion.title} · {role.promotion.period}
+                        </p>
+                      )}
                       {role.description && <p className="role-description">{role.description}</p>}
                       <div className="role-focus">{role.focus.map((item) => <span key={item}>{item}</span>)}</div>
                     </div>
