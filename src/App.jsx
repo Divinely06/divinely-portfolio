@@ -127,11 +127,16 @@ const roles = [
 ];
 
 const credentials = [
-  { title: "Cisco Data Analytics Essentials", issuer: "Cisco", mark: "DA" },
-  { title: "Introduction to Azure", issuer: "Microsoft Azure", mark: "AZ" },
-  { title: "AI for Business Applications", issuer: "Learning experience", mark: "AI" },
-  { title: "Agents League Enterprise Agents", issuer: "Learning experience", mark: "AG" },
-  { title: "Other technology certifications", issuer: "Add credential details", mark: "＋" },
+  { title: "Data Analytics Essentials", issuer: "Cisco", mark: "DA" },
+  { title: "English for IT: People and Quantities", issuer: "Cisco", mark: "EN" },
+  { title: "Interactivity with JavaScript", issuer: "University of Michigan | Coursera", mark: "JS" },
+  { title: "Oracle APEX: Foundations", issuer: "Oracle | Coursera", mark: "AP" },
+  { title: "Oracle Database Foundations", issuer: "LearnQuest | Coursera", mark: "DB" },
+  { title: "Information Security Fundamentals", issuer: "EC-Council | Coursera", mark: "IS" },
+  { title: "Introduction to Microsoft Azure", issuer: "Microsoft", mark: "AZ" },
+  { title: "Database Management Essentials", issuer: "University of Colorado | Coursera", mark: "DM" },
+  { title: "Data Modeling & Warehousing Fundamentals in Data Engineering", issuer: "Coursera", mark: "DW" },
+  { title: "UX Design Fundamentals", issuer: "California Institute of the Arts | Coursera", mark: "UX" },
 ];
 
 function Bow({ className = "" }) {
