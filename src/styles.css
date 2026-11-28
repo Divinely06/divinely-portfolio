@@ -69,24 +69,7 @@ h1, h2, h3, p { margin-top: 0; }
 .portrait-top { height: 20px; }
 .portrait-top span:last-child { color: #c17d95; font-size: 14px; }
 .portrait-art { height: 344px; overflow: hidden; position: relative; background: #f5e1e4; background-image: radial-gradient(#fff9f5 1px, transparent 1px); background-size: 13px 13px; }
-.portrait-orbit { border: 1px solid rgba(187,127,148,.4); border-radius: 50%; position: absolute; }
-.orbit-one { width: 278px; height: 278px; top: 31px; left: 50%; transform: translateX(-50%); }
-.orbit-two { width: 224px; height: 224px; top: 58px; left: 50%; transform: translateX(-50%); border-style: dashed; }
-.portrait-person { width: 203px; height: 302px; position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%); }
-.person-hair { width: 168px; height: 207px; position: absolute; background: #433239; left: 18px; top: 24px; border-radius: 49% 49% 37% 37%; }
-.person-face { width: 119px; height: 147px; background: #e9bda9; position: absolute; left: 43px; top: 42px; border-radius: 48% 48% 46% 46%; box-shadow: inset 8px 0 rgba(200,145,131,.14); }
-.person-face:before { content: ""; width: 61px; height: 49px; background: #433239; position: absolute; top: -3px; left: 6px; border-radius: 80% 10% 70% 10%; transform: rotate(12deg); }
-.person-eye { position: absolute; width: 4px; height: 5px; border-radius: 50%; top: 72px; background: #493640; }
-.person-eye.left { left: 31px; }.person-eye.right { right: 31px; }
-.person-smile { position: absolute; top: 96px; left: 51px; width: 17px; height: 7px; border-bottom: 1px solid #a56570; border-radius: 50%; }
-.person-neck { position: absolute; top: 170px; left: 82px; width: 42px; height: 50px; background: #e2ae9a; }
-.person-top { position: absolute; bottom: -6px; left: 0; width: 203px; height: 113px; border-radius: 46% 46% 0 0; background: #fffaf7; border-top: 8px solid #d5a3b2; }
-.person-bow { position: absolute; top: 13px; left: 89px; width: 26px; height: 19px; color: #bf7f96; }
-.portrait-star { color: #b97990; position: absolute; z-index: 2; }
-.star-one { top: 42px; left: 31px; font-size: 21px; }.star-two { top: 97px; right: 33px; font-size: 15px; }
-.portrait-note { position: absolute; left: 18px; bottom: 20px; z-index: 2; color: #906a78; font: 10px/1.5 var(--serif); transform: rotate(-7deg); }
-.portrait-note i { color: #aa7a89; font-size: 9px; }
-.portrait-bow { position: absolute; color: #b87990; right: 18px; top: 24px; width: 43px; transform: rotate(14deg); }
+.portrait-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 .portrait-caption { height: 25px; padding-top: 8px; }
 .portrait-stamp { position: absolute; right: -15px; bottom: 50px; z-index: 2; width: 76px; height: 76px; border-radius: 50%; border: 1px solid #d5a6b5; color: #976e7c; background: #fbf1f1; font-size: 8px; letter-spacing: .12em; line-height: 1.5; display: grid; align-content: center; text-align: center; transform: rotate(10deg); }
 .portrait-stamp i { font: italic 10px var(--serif); }
@@ -183,6 +166,10 @@ h1, h2, h3, p { margin-top: 0; }
 .experience-caption { position: absolute; top: 234px; left: 39px; font: 15px/1.6 var(--serif); letter-spacing: .1em; color: #987b81; }.experience-caption i { font-size: 10px; font-style: normal; color: #b28390; }
 .timeline { border-top: 1px solid #e5d6d4; }.timeline-item { display: grid; grid-template-columns: 38px 1fr 20px; align-items: start; gap: 12px; padding: 20px 2px 19px 0; border-bottom: 1px solid #e5d6d4; transition: padding .2s; }.timeline-item:hover { padding-left: 5px; }
 .timeline-marker { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid #d8b7bf; border-radius: 50%; color: #a06e7f; font: 10px var(--serif); background: #fcf6f2; }.timeline-content > p { color: #a18189; font-size: 8px; letter-spacing: .1em; margin: 1px 0 5px; }.timeline-content h3 { color: #4b3b42; font: 18px var(--serif); margin: 0 0 4px; }.role-title { color: #79686c; font-size: 10px; }
+.timeline-content > .role-meta { color: #9a8588; font-size: 8px; letter-spacing: .02em; line-height: 1.6; margin: 5px 0 0; }
+.timeline-content > .role-promotion { color: #79686c; font-size: 8px; line-height: 1.7; letter-spacing: 0; margin: 8px 0 0; }
+.role-promotion span { color: #a3627b; font-size: 7px; font-weight: 700; letter-spacing: .08em; }
+.timeline-content > .role-description { color: #776d6d; font-size: 9px; line-height: 1.7; letter-spacing: 0; margin: 7px 0 0; }
 .role-focus { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; }.role-focus span { color: #947780; font-size: 6px; letter-spacing: .08em; padding: 4px 6px; border: 1px solid #ead8db; }
 .timeline-arrow { margin-top: 3px; color: #b28391; transition: transform .2s; }.timeline-item:hover .timeline-arrow { transform: translate(2px,-2px); }
 
@@ -270,30 +257,39 @@ h1, h2, h3, p { margin-top: 0; }
   overflow: hidden;
   pointer-events: none;
 }
-.entrance-glitter::before,
-.entrance-glitter::after {
+.glitter-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 7px 2px rgba(190,119,145,.7);
+  animation: glitter-twinkle 2.4s ease-in-out infinite alternate;
+}
+.glitter-star::before,
+.glitter-star::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 8% 29%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.6) 1.5px, transparent 3px),
-    radial-gradient(circle at 18% 68%, rgba(255,255,255,.9) 0 1px, rgba(206,151,171,.5) 1.5px, transparent 3px),
-    radial-gradient(circle at 31% 17%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.55) 1.5px, transparent 3px),
-    radial-gradient(circle at 74% 21%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.55) 1.5px, transparent 3px),
-    radial-gradient(circle at 88% 40%, rgba(255,255,255,.9) 0 1px, rgba(206,151,171,.5) 1.5px, transparent 3px),
-    radial-gradient(circle at 81% 75%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.55) 1.5px, transparent 3px);
-  animation: glitter-twinkle 2.8s ease-in-out infinite alternate;
+  left: 50%;
+  top: 50%;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 0 5px rgba(190,119,145,.55);
+  transform: translate(-50%,-50%);
 }
-.entrance-glitter::after {
-  background:
-    radial-gradient(circle at 13% 48%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.55) 1.5px, transparent 3px),
-    radial-gradient(circle at 25% 83%, rgba(255,255,255,.9) 0 1px, rgba(206,151,171,.5) 1.5px, transparent 3px),
-    radial-gradient(circle at 42% 24%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.55) 1.5px, transparent 3px),
-    radial-gradient(circle at 69% 81%, rgba(255,255,255,.9) 0 1px, rgba(206,151,171,.5) 1.5px, transparent 3px),
-    radial-gradient(circle at 91% 61%, rgba(255,255,255,.95) 0 1px, rgba(206,151,171,.55) 1.5px, transparent 3px);
-  animation-duration: 3.6s;
-  animation-delay: -1.7s;
-}
+.glitter-star::before { width: 1px; height: 14px; }
+.glitter-star::after { width: 14px; height: 1px; }
+.glitter-star:nth-child(1) { top: 18%; left: 9%; animation-delay: -.3s; }
+.glitter-star:nth-child(2) { top: 42%; left: 17%; animation-delay: -1.4s; transform: scale(.7); }
+.glitter-star:nth-child(3) { top: 73%; left: 11%; animation-delay: -.9s; }
+.glitter-star:nth-child(4) { top: 86%; left: 31%; animation-delay: -1.8s; transform: scale(.65); }
+.glitter-star:nth-child(5) { top: 13%; left: 45%; animation-delay: -1.1s; transform: scale(.75); }
+.glitter-star:nth-child(6) { top: 27%; left: 83%; animation-delay: -.6s; }
+.glitter-star:nth-child(7) { top: 43%; left: 92%; animation-delay: -1.7s; transform: scale(.7); }
+.glitter-star:nth-child(8) { top: 72%; left: 87%; animation-delay: -1.2s; }
+.glitter-star:nth-child(9) { top: 85%; left: 68%; animation-delay: -.5s; transform: scale(.65); }
+.glitter-star:nth-child(10) { top: 16%; left: 70%; animation-delay: -2s; transform: scale(.75); }
+.glitter-star:nth-child(11) { top: 57%; left: 5%; animation-delay: -1s; transform: scale(.6); }
+.glitter-star:nth-child(12) { top: 57%; left: 95%; animation-delay: -1.5s; transform: scale(.6); }
 .entrance-border {
   position: absolute;
   inset: 14px;
@@ -536,8 +532,8 @@ h1, h2, h3, p { margin-top: 0; }
   50% { opacity: 1; }
 }
 @keyframes glitter-twinkle {
-  from { opacity: .18; }
-  to { opacity: .85; }
+  from { opacity: .4; transform: scale(.65) rotate(0); }
+  to { opacity: 1; transform: scale(1.25) rotate(45deg); }
 }
 @media (max-width: 680px) {
   .entrance-screen { padding: 24px 23px 20px; }

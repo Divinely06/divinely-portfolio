@@ -42,7 +42,7 @@ const projects = [
   },
   {
     number: "02",
-    name: "Cardinal ResourceHub",
+    name: "BookIT",
     subtitle: "Room & equipment reservations",
     description:
       "A reservation system concept for Mapúa University organization rooms and equipment, shaped through planning and coordination.",
@@ -50,6 +50,7 @@ const projects = [
     tags: ["System planning", "Coordination", "UAT"],
     visual: "resource",
     icon: "⌂",
+    url: "https://mu-bookit.vercel.app/",
   },
   {
     number: "03",
@@ -106,23 +107,41 @@ const skillGroups = [
 const roles = [
   {
     organization: "WebMasters Guild of Mapúa",
-    title: "Vice President",
-    type: "Student organization",
-  },
-  {
-    organization: "Business Operations Student Society (BOSS)",
-    title: "Executive Secretary",
-    type: "Student organization",
+    title: "Chief Operating Officer (Vice President)",
+    period: "Oct 2026 – Present",
+    location: "Philippines · On-site",
+    type: "Student organization · Part-time",
+    promotion: {
+      title: "Chief Knowledge Officer (Secretary)",
+      period: "Aug 2026 – Oct 2026",
+    },
+    focus: ["OPERATIONS", "LEADERSHIP", "KNOWLEDGE MANAGEMENT"],
   },
   {
     organization: "Information Systems Next-Gen",
     title: "Community Initiative Committee Head",
-    type: "Student organization",
+    period: "Aug 2026 – Present",
+    location: "Philippines · On-site",
+    type: "Student organization · Part-time",
+    focus: ["COMMUNITY INITIATIVES", "LEADERSHIP"],
   },
   {
-    organization: "SkrapPH",
-    title: "Project Manager / Developer",
-    type: "Project involvement",
+    organization: "Google Developer Groups on Campus – Mapúa University",
+    title: "Coordinator of Data Management",
+    period: "Aug 2026 – Present",
+    location: "Philippines · On-site",
+    type: "Student organization · Part-time",
+    focus: ["DATA MANAGEMENT", "COORDINATION"],
+  },
+  {
+    organization: "Business Operations Student Society (BOSS)",
+    title: "Executive Secretary",
+    period: "Sep 2025 – Jul 2026",
+    location: "Philippines",
+    type: "Student organization · Part-time",
+    description:
+      "Managed official documents and submissions, coordinated meetings, prepared records, tracked action items, and supported communication and planning across the executive board.",
+    focus: ["DOCUMENTATION", "MEETING COORDINATION", "COMMUNICATION"],
   },
 ];
 
@@ -325,7 +344,9 @@ function RibbonEntrance({ isOpening, onOpen, onAnimationEnd }) {
       }}
       aria-label="Portfolio introduction"
     >
-      <div className="entrance-glitter" aria-hidden="true" />
+      <div className="entrance-glitter" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, index) => <span className="glitter-star" key={index} />)}
+      </div>
       <div className="entrance-border" aria-hidden="true">
         <LaceCorner className="lace-top-left" />
         <LaceCorner className="lace-top-right" />
@@ -440,9 +461,9 @@ function App() {
   return (
     hasEntered ? <div className="portfolio-reveal">
       <header className="site-header">
-        <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Avriy Mercado home">
+        <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Avriy Divine Mercado home">
           <span className="monogram">A<span>.</span></span>
-          <span className="wordmark-name">AVRIY MERCADO<small>IT · DATA · DIGITAL</small></span>
+          <span className="wordmark-name">AVRIY DIVINE MERCADO<small>IT · DATA · DIGITAL</small></span>
         </a>
         <button
           className="menu-toggle"
@@ -479,18 +500,7 @@ function App() {
               <div className="portrait-frame">
                 <div className="portrait-top"><span>THE PERSON BEHIND THE PROJECTS</span><span>♡</span></div>
                 <div className="portrait-art">
-                  <div className="portrait-orbit orbit-one" />
-                  <div className="portrait-orbit orbit-two" />
-                  <span className="portrait-star star-one">✳</span>
-                  <span className="portrait-star star-two">✦</span>
-                  <div className="portrait-person">
-                    <div className="person-hair" />
-                    <div className="person-face"><span className="person-eye left" /><span className="person-eye right" /><span className="person-smile" /></div>
-                    <div className="person-neck" />
-                    <div className="person-top"><Bow className="person-bow" /></div>
-                  </div>
-                  <div className="portrait-note">a curious mind<br /><i>in progress, always</i></div>
-                  <Bow className="portrait-bow" />
+                  <img className="portrait-photo" src="/personal_picture.png" alt="Portrait of Avriy Divine Mercado" />
                 </div>
                 <div className="portrait-caption"><span>AVRIY DIVINE MERCADO</span><span>FIG. 01</span></div>
               </div>
@@ -541,7 +551,15 @@ function App() {
                     <p className="project-description">{project.description}</p>
                     <p className="contribution"><span>MY CONTRIBUTION</span>{project.contribution}</p>
                     <div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                    <a className="project-link" href="#contact" aria-label={`Ask me about ${project.name}`}>View project <ArrowUpRight size={15} /></a>
+                    <a
+                      className="project-link"
+                      href={project.url ?? "#contact"}
+                      target={project.url ? "_blank" : undefined}
+                      rel={project.url ? "noreferrer" : undefined}
+                      aria-label={project.url ? `Visit ${project.name}` : `Ask me about ${project.name}`}
+                    >
+                      {project.url ? "Visit project" : "View project"} <ArrowUpRight size={15} />
+                    </a>
                   </div>
                 </article>
               ))}
@@ -575,11 +593,18 @@ function App() {
               </div>
               <div className="timeline">
                 {roles.map((role, index) => (
-                  <article className="timeline-item" key={role.organization}>
+                  <article className="timeline-item" key={`${role.organization}-${role.title}`}>
                     <div className="timeline-marker"><span>0{index + 1}</span></div>
                     <div className="timeline-content">
                       <p>{role.type}</p><h3>{role.organization}</h3><span className="role-title">{role.title}</span>
-                      <div className="role-focus"><span>COORDINATION</span><span>COLLABORATION</span><span>COMMUNICATION</span></div>
+                      <p className="role-meta">{role.period} · {role.location}</p>
+                      {role.promotion && (
+                        <p className="role-promotion">
+                          <span>PROMOTED FROM</span> {role.promotion.title} · {role.promotion.period}
+                        </p>
+                      )}
+                      {role.description && <p className="role-description">{role.description}</p>}
+                      <div className="role-focus">{role.focus.map((item) => <span key={item}>{item}</span>)}</div>
                     </div>
                     <ArrowUpRight className="timeline-arrow" size={17} />
                   </article>
@@ -611,11 +636,11 @@ function App() {
             <span className="contact-heart">♡</span>
             <h2>Have a project<br />or opportunity <em>in mind?</em></h2>
             <p className="contact-intro">I’d love to hear what you’re working on. Whether it’s an internship, a collaboration, or a conversation about technology and data—my inbox is open.</p>
-            <a className="button button-light" href="mailto:hello@example.com">Say hello <Mail size={16} /></a>
+            <a className="button button-light" href="mailto:avriy.mercado06@gmail.com">Say hello <Mail size={16} /></a>
             <div className="contact-details">
-              <a href="mailto:hello@example.com"><Mail size={15} /><span>EMAIL</span> hello@example.com <ArrowUpRight size={13} /></a>
-              <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noreferrer"><Link size={15} /><span>LINKEDIN</span> Add your profile <ArrowUpRight size={13} /></a>
-              <a href="https://github.com/your-username" target="_blank" rel="noreferrer"><Code2 size={15} /><span>GITHUB</span> Add your profile <ArrowUpRight size={13} /></a>
+              <a href="mailto:avriy.mercado06@gmail.com"><Mail size={15} /><span>EMAIL</span> avriy.mercado06@gmail.com <ArrowUpRight size={13} /></a>
+              <a href="https://www.linkedin.com/in/avriy-mercado/" target="_blank" rel="noreferrer"><Link size={15} /><span>LINKEDIN</span> Avriy Mercado <ArrowUpRight size={13} /></a>
+              <a href="https://github.com/Divinely06" target="_blank" rel="noreferrer"><Code2 size={15} /><span>GITHUB</span> Divinely06 <ArrowUpRight size={13} /></a>
             </div>
           </div>
         </section>
