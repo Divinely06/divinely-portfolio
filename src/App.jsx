@@ -39,14 +39,15 @@ const projects = [
     tags: ["React", "Vite", "Node.js", "Express", "PostgreSQL", "PayMongo"],
     visual: "pharma",
     icon: "＋",
+    url: "https://pharmasync-hopemed.vercel.app/",
   },
   {
     number: "02",
-    name: "BookIT",
+    name: "Cardinal ResourceHub (BookIT)",
     subtitle: "Room & equipment reservations",
     description:
       "A reservation system concept for Mapúa University organization rooms and equipment, shaped through planning and coordination.",
-    contribution: "System planning · Coordination · User acceptance testing",
+    contribution: "Full-stack development · Project management · System planning · User acceptance testing",
     tags: ["System planning", "Coordination", "UAT"],
     visual: "resource",
     icon: "⌂",
