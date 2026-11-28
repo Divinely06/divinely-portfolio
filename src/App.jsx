@@ -63,6 +63,7 @@ const projects = [
     tags: ["User research", "Usability", "Interface design"],
     visual: "mobile",
     icon: "◉",
+    url: "https://mymapua-redesigned.vercel.app/",
   },
   {
     number: "04",
