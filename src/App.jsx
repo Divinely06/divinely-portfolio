@@ -464,7 +464,7 @@ function App() {
       <header className="site-header">
         <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Avriy Divine Mercado home">
           <span className="monogram">A<span>.</span></span>
-          <span className="wordmark-name">AVRIY DIVINE MERCADO<small>IT · DATA · DIGITAL</small></span>
+          <span className="wordmark-name">avriymercado<small>IT · DATA · DIGITAL</small></span>
         </a>
         <button
           className="menu-toggle"
