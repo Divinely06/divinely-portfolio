@@ -450,6 +450,31 @@ function App() {
   const [hasEntered, setHasEntered] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
 
+  useEffect(() => {
+    if (!hasEntered) return undefined;
+
+    const elements = document.querySelectorAll("[data-reveal]");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      elements.forEach((element) => element.classList.add("is-visible"));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px" }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [hasEntered]);
+
   const closeMenu = () => setMenuOpen(false);
   const openPortfolio = () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -463,7 +488,7 @@ function App() {
     hasEntered ? <div className="portfolio-reveal">
       <header className="site-header">
         <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Avriy Divine Mercado home">
-          <span className="monogram">A<span>.</span></span>
+          <span className="monogram">A</span>
           <span className="wordmark-name">avriymercado<small>IT · DATA · DIGITAL</small></span>
         </a>
         <button
@@ -486,7 +511,7 @@ function App() {
       <main>
         <section className="hero" id="home">
           <div className="hero-grid">
-            <div className="hero-copy">
+            <div className="hero-copy" data-reveal>
               <p className="hero-kicker"><span className="status-dot" /> THIRD-YEAR BSIT · MAPÚA UNIVERSITY</p>
               <h1>Hello, I’m<br /><em>Avriy!</em><span className="hello-heart">♡</span></h1>
               <p className="hero-deck">An IT student passionate about technology, data, and creating meaningful digital solutions.</p>
@@ -497,7 +522,7 @@ function App() {
               </div>
               <div className="hero-footnote"><span>01</span><i /> A LITTLE LOGIC, A LITTLE LOVELINESS.</div>
             </div>
-            <div className="hero-portrait-wrap">
+            <div className="hero-portrait-wrap" data-reveal>
               <div className="portrait-frame">
                 <div className="portrait-top"><span>THE PERSON BEHIND THE PROJECTS</span><span>♡</span></div>
                 <div className="portrait-art">
@@ -514,26 +539,26 @@ function App() {
 
         <section className="intro-strip" aria-label="Portfolio introduction">
           <div className="intro-strip-inner">
-            <span>CURIOUS BY NATURE</span><i>✳</i><span>ORGANIZED BY DESIGN</span><i>✳</i><span>ALWAYS LEARNING</span><i>✳</i><span>MADE WITH INTENTION</span>
+            <span>SYSTEMS THINKING</span><i>✳</i><span>DATA-DRIVEN</span><i>✳</i><span>CLEAR COMMUNICATION</span><i>✳</i><span>CONTINUOUS IMPROVEMENT</span>
           </div>
         </section>
 
         <section className="about section-shell" id="about">
-          <div className="about-side">
+          <div className="about-side" data-reveal>
             <p className="eyebrow">A NOTE ABOUT ME <span>02 / 06</span></p>
             <div className="about-illustration" aria-hidden="true">
               <div className="about-illustration-card"><span className="illus-label">THOUGHTFULLY<br />IN THE MAKING</span><div className="illus-flower">✿</div><Bow className="illus-bow" /><span className="illus-spark">✦</span></div>
               <p>learning in layers <span>♡</span></p>
             </div>
           </div>
-          <div className="about-copy">
+          <div className="about-copy" data-reveal>
             <h2>People, patterns,<br /><em>and possibilities.</em></h2>
             <p className="about-lead">I’m a third-year BSIT student at Mapúa University, specializing in Enterprise Data Management.</p>
             <p>I’m drawn to the way technology can make everyday work clearer and more useful. I enjoy exploring data, understanding a problem from the user’s point of view, and helping bring a project from an early idea into a thoughtful solution.</p>
             <p>Alongside my coursework and academic projects, student organization roles have given me room to grow in coordination, communication, and keeping details moving. I’m still learning—and that’s part of what I love about this field.</p>
             <a className="text-link" href="#contact">A little more about my journey <ArrowRight size={15} /></a>
           </div>
-          <div className="about-facts">
+          <div className="about-facts" data-reveal>
             <div><span>01</span><p>FOCUS</p><b>Enterprise Data<br />Management</b></div>
             <div><span>02</span><p>EXPLORING</p><b>Analytics · Systems<br />· Digital experiences</b></div>
             <div><span>03</span><p>STUDYING AT</p><b>Mapúa University</b></div>
@@ -542,10 +567,10 @@ function App() {
 
         <section className="projects-section" id="projects">
           <div className="section-shell">
-            <SectionHeading eyebrow="SELECTED ACADEMIC WORK · 03 / 06" title={<>A few things I’ve<br /><em>been building.</em></>} note="A collection of coursework and collaborative projects that reflect what I’m curious about right now." />
+            <div data-reveal><SectionHeading eyebrow="SELECTED ACADEMIC WORK · 03 / 06" title={<>A few things I’ve<br /><em>been building.</em></>} note="A collection of coursework and collaborative projects that reflect what I’m curious about right now." /></div>
             <div className="project-grid">
               {projects.map((project) => (
-                <article className="project-card" key={project.name}>
+                <article className="project-card" data-reveal key={project.name}>
                   <ProjectArtwork project={project} />
                   <div className="project-content">
                     <div className="project-heading-row"><div><p>{project.subtitle}</p><h3>{project.name}</h3></div><span className="project-symbol">{project.icon}</span></div>
@@ -570,9 +595,9 @@ function App() {
         </section>
 
         <section className="skills-section section-shell" id="skills">
-          <SectionHeading eyebrow="WHAT I’M WORKING WITH · 04 / 06" title={<>Tools for curious<br /><em>problem-solvers.</em></>} note="A growing toolkit, shaped by class projects, student organizations, and a lot of learning by doing." />
+          <div data-reveal><SectionHeading eyebrow="WHAT I’M WORKING WITH · 04 / 06" title={<>Tools for curious<br /><em>problem-solvers.</em></>} note="A growing toolkit, shaped by class projects, student organizations, and a lot of learning by doing." /></div>
           <div className="skills-layout">
-            <div className="skills-intro"><span className="skills-flower">✿</span><p>MY TOOLKIT, SO FAR</p><span>Growing steadily,<br />one project at a time.</span></div>
+            <div className="skills-intro" data-reveal><span className="skills-flower">✿</span><p>MY TOOLKIT, SO FAR</p><span>Growing steadily,<br />one project at a time.</span></div>
             <div className="skill-groups">
               {skillGroups.map(({ icon: Icon, title, skills }) => (
                 <div className="skill-group" key={title}>
@@ -586,15 +611,15 @@ function App() {
 
         <section className="experience-section" id="experience">
           <div className="section-shell">
-            <SectionHeading eyebrow="LEADERSHIP & INVOLVEMENT · 05 / 06" title={<>Learning by<br /><em>showing up.</em></>} note="Student organizations and project work have helped me practice collaboration, coordination, and responsibility." />
+            <div data-reveal><SectionHeading eyebrow="LEADERSHIP & INVOLVEMENT · 05 / 06" title={<>Learning by<br /><em>showing up.</em></>} note="Student organizations and project work have helped me practice collaboration, coordination, and responsibility." /></div>
             <div className="experience-layout">
-              <div className="experience-aside">
+              <div className="experience-aside" data-reveal>
                 <div className="experience-note"><span>✳</span><p>Good work is rarely a solo act.</p><small>COLLABORATION, ALWAYS.</small></div>
                 <div className="experience-caption">INVOLVEMENT<br />& PROJECTS<br /><i>— IN PROGRESS</i></div>
               </div>
               <div className="timeline">
                 {roles.map((role, index) => (
-                  <article className="timeline-item" key={`${role.organization}-${role.title}`}>
+                  <article className="timeline-item" data-reveal key={`${role.organization}-${role.title}`}>
                     <div className="timeline-marker"><span>0{index + 1}</span></div>
                     <div className="timeline-content">
                       <p>{role.type}</p><h3>{role.organization}</h3><span className="role-title">{role.title}</span>
@@ -616,10 +641,10 @@ function App() {
         </section>
 
         <section className="learning-section section-shell" id="certifications">
-          <SectionHeading eyebrow="CERTIFICATIONS & LEARNING · 06 / 06" title={<>Always room<br /><em>to learn more.</em></>} note="Courses and learning experiences that are adding new perspectives to my IT studies." />
+          <div data-reveal><SectionHeading eyebrow="CERTIFICATIONS & LEARNING · 06 / 06" title={<>Always room<br /><em>to learn more.</em></>} note="Courses and learning experiences that are adding new perspectives to my IT studies." /></div>
           <div className="learning-grid">
             {credentials.map((credential, index) => (
-              <article className="credential-card" key={credential.title}>
+              <article className="credential-card" data-reveal key={credential.title}>
                 <div className="credential-top"><span>0{index + 1} / LEARNING</span><span>↗</span></div>
                 <div className="credential-mark">{credential.mark}<span>✳</span></div>
                 <div><p>{credential.issuer}</p><h3>{credential.title}</h3></div>
@@ -632,7 +657,7 @@ function App() {
 
         <section className="contact-section" id="contact">
           <div className="contact-orbit orbit-left" /><div className="contact-orbit orbit-right" />
-          <div className="contact-inner">
+          <div className="contact-inner" data-reveal>
             <p className="eyebrow">THE NEXT GOOD CONVERSATION</p>
             <span className="contact-heart">♡</span>
             <h2>Have a project<br />or opportunity <em>in mind?</em></h2>
